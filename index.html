@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  text-align: center;
+}
+
+.section {
+  display: none;
+  height: 100vh;
+  padding: 40px;
+  color: #fff;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-top: 80px;
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: auto;
+  animation: fadeIn 2s ease;
+}
+
+button {
+  margin-top: 40px;
+  padding: 15px 35px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.big-text {
+  font-size: 4rem;
+  animation: pop 1s infinite alternate;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pop {
+  from {transform: scale(1);}
+  to {transform: scale(1.1);}
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <!-- ADD YOUR SONG FILE NAME HERE -->
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💖 SECTION 1 -->
+<div class="section active" id="sec1">
+  <h1>Happy Valentine’s Day 💝</h1>
+  <p>
+    To my favourite girl 🌸  
+    This is just a small cute thing made specially for you 🍫🧸🌹
+  </p>
+  <button onclick="nextSection(2)">Tap for a surprise 🎁</button>
+</div>
+
+<!-- ✨ SECTION 2 -->
+<div class="section" id="sec2">
+  <h1>Just for you 💕</h1>
+  <p>
+    You are one of those people who make everything brighter just by being there.
+    Your smile, your vibe, your madness everything feels comforting and special.
+    I’m really grateful for you, today and always
+    always be the same aese hi cake khilate rehna mko bna ke
+    Thankkk youuuuuu💖
+  </p>
+  <button onclick="nextSection(3)">One last thing 💌</button>
+</div>
+
+<!-- 💘 SECTION 3 -->
+<div class="section" id="sec3">
+  <h1 class="big-text">LOVE YOU GIRLY 💖</h1>
+  <p>Forever my favourite human 🌹✨</p>
+</div>
+
+<script>
+function nextSection(n) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById('sec' + n).classList.add('active');
+
+  if (n === 3) {
+    document.getElementById("bgMusic").play();
+    startHearts();
+  }
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "💖" : "🌹";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
